@@ -1,0 +1,520 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.controls {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px #0000001f;
+    margin-bottom: 30px;
+}
+
+.add-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.add-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.add-form button {
+    padding: 12px 24px;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.add-form button:hover {
+    background-color: #3a5a8a;
+}
+
+.filter {
+    display: flex;
+    gap: 15px;
+}
+
+.filter input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+#gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;/
+}
+
+.card.highlighted {
+    border-color: #ff9800;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px #0000001f;
+    border: 2px solid transparent;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.card:hover {
+    box-shadow: 0 5px 15px #0000001f;
+}
+
+.card.favorite {
+    border-color: #4caf50;
+}
+
+.card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    overflow: hidden;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.card-category {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+    padding: 4px 8px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.card-actions button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.delete-btn {
+    background-color: #f44336;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #d32f2f;
+}
+
+.favorite-btn {
+    background-color: #4caf50;
+    color: white;
+}
+
+.favorite-btn:hover {
+    background-color: #388e3c;
+}
+
+.card-placeholder {
+    background-color: white;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #888;
+    box-shadow: 0 2px 8px #0000001f;
+    grid-column: 1 / -1;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+
+
+
+
+
+
+.category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.tab {
+    padding: 8px 16px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    background-color: #4a6fa5;
+    color: white;
+}
+
+.tab:hover {
+    background-color: #d0d0d0;
+}
+
+.tab.active:hover {
+    background-color: #3a5a8a;
+}
+
+/* Баннер ошибки */
+.error-banner {
+    background-color: #f44336;
+    color: white;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: bold;
+    display: none;
+}
+
+.error-banner.show {
+    display: block;
+    animation: fadeIn 0.3s;
+}
+
+
+
+
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0000005f;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90hv;
+    overflow-y: auto;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    color: #333;
+}
+
+.modal-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+
+
+
+
+body.dark-theme {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+}
+
+body.dark-theme h1 {
+    color: #f0f0f0;
+}
+
+body.dark-theme .controls {
+    background-color: #2d2d2d;
+    box-shadow: 0 2px 10px #0000003f;
+}
+
+body.dark-theme input {
+    background-color: #3d3d3d;
+    color: #f0f0f0;
+    border-color: #555;
+}
+
+body.dark-theme .card {
+    background-color: #2d2d2d;
+    color: #f0f0f0;
+}
+
+body.dark-theme .card-title {
+    color: #f0f0f0;
+}
+
+body.dark-theme .card-category {
+    background-color: #3d3d3d;
+    color: #ccc;
+}
+
+body.dark-theme .card-placeholder {
+    background-color: #2d2d2d;
+    color: #aaa;
+}
+
+body.dark-theme .card-image {
+    background-color: #3d3d3d;
+}
+
+body.dark-theme .tab {
+    background-color: #3d3d3d;
+    color: #f0f0f0;
+}
+
+body.dark-theme .tab.active {
+    background-color: #4a6fa5;
+}
+
+body.dark-theme .modal-content {
+    background-color: #2d2d2d
+}
+
+
+
+
+
+
+
+.header {
+    background-color: #4a6fa5;
+    color: white;
+    padding: 0;
+    margin-bottom: 40px;
+    margin-top: -20px;
+    margin-left: -20px;
+    margin-right: -20px;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: 70px;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.navigation ul {
+    display: flex;
+    list-style: none;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+
+
+
+
+.theme-switcher {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+
+
+.footer {
+    background-color: #4a6fa5;
+    color: white;
+    padding: 20px 0;
+    margin-top: 40px;
+    margin-left: -20px;
+    margin-right: -20px;
+    margin-bottom: -20px;
+}
+
+.footer-content {
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+
+
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .navigation ul {
+        gap: 10px;
+    }
+}
+
+
+
+body.dark-theme .header {
+    background-color: #2d2d2d;
+}
+
+body.dark-theme .footer {
+    background-color: #2d2d2d;
+}
+
+
+
+
+
+.table-container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 30px auto 40px;
+    box-shadow: 0 2px 10px #0000001f;
+    max-width: 950px;
+    width: 100%;
+}
+
+.table-container h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#artifacts-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+#artifacts-table th {
+    background-color: #4a6fa5;
+    color: white;
+    padding: 12px 15px;
+    font-weight: bold;
+}
+
+#artifacts-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+#artifacts-table tr:last-child td {
+    border-bottom: none;
+}
+
+#artifacts-table tr.selected {
+    background-color: #e3f2fd;
+}
+
+
+
+
+.select-btn {
+    padding: 6px 12px;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+}
+
+.select-btn:hover {
+    background-color: #3a5a8a;
+}
+
+
+
+body.dark-theme .table-container {
+    background-color: #2d2d2d;
+}
+
+body.dark-theme .table-container h2 {
+    color: #f0f0f0;
+}
+
+body.dark-theme #artifacts-table th {
+    background-color: #3d3d3d;
+}
+
+body.dark-theme #artifacts-table td {
+    border-bottom: 1px solid #444;
+    color: #f0f0f0;
+}
+
+body.dark-theme #artifacts-table tr.selected {
+    background-color: #1a3a5f;
+}
